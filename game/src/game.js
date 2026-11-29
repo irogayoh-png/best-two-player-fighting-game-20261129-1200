@@ -229,6 +229,8 @@ export class Game {
     }
 
     if (this.phase === 'menu') {
+      // Playtest otomatis (?autotest=1): mulai sendiri tanpa Enter/klik.
+      if (this.autotest) { this.startMatch(); return; }
       if (this.input.wasPressed('Enter')) { this.startMatch(); return; }
       for (const c of this.input.clicks) {
         const b = this.buttons.start;
